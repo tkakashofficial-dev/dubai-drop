@@ -157,7 +157,7 @@ export function Planner({plan,change,trip,outings,back,openTrip,play}:Props){
                   <a href={p.source} rel="noreferrer">Visit info <ExternalLink/></a>
                 </div>
                 <div className="legButtons">
-                  {play&&<button onClick={()=>play(s.name)}><Plane/>Explore in 3D</button>}
+                  {play&&<button onClick={()=>play(s.name)}><Plane/>Play in 3D</button>}
                   <button disabled={added} onClick={()=>trip.add(s.name)}>{added?<><Check/>Added</>:<><Bookmark/>Add to trip</>}</button>
                 </div>
               </div>

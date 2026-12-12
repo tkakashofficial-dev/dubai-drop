@@ -6,7 +6,7 @@ try {
  const p=await b.newPage()
  await p.goto("http://127.0.0.1:5173")
  const results=await p.evaluate(async()=>{
-   const {Run,rides}=await import("/src/run.ts")
+   const {Run,rides,railWidth}=await import("/src/run.ts")
    const {palmIndex}=await import("/src/palm.ts")
    const {venues,clips}=await import("/src/venues.ts")
    const failures=[],palmTimes={}
@@ -55,14 +55,34 @@ try {
    }
    r.dismissHint()
    if(r.hint)failures.push("hint dismissal")
-   r.reset(palmIndex)
-   r.phase="Road";r.ride="Car";r.next=3;r.forward=22;r.keys.add("ArrowUp")
-   const rail=r.venue.hurdles[0]
-   r.p.set(0,1,rail+r.depth+.5)
-   r.tick(.1)
-   if(r.p.z<rail+r.depth||r.forward!==0||r.lastImpact<0)failures.push("barrier tunneling")
-   r.p.x=12;r.tick(.1)
-   if(r.p.z>=rail+r.depth)failures.push("blocked open lane")
+   // Sample a complete sweep on each road profile, including Palm's tunnel.
+   let edgeChecks=0
+   for(const index of [0,palmIndex]){
+     r.reset(index)
+     for(const rail of r.venue.hurdles){
+       for(const side of [-1,1]){
+         let peak=0
+         for(let t=0;t<8;t+=1/120){
+           if(side*r.railX(rail,t)>side*r.railX(rail,peak))peak=t
+         }
+         if(Math.abs(side*r.railX(rail,peak)+railWidth-r.roadEdge(rail))>.01)
+           failures.push([index,rail,side,"rail missed curb"])
+         for(const ride of ["Car","Truck"]){
+           r.reset(index)
+           r.phase=rail<r.streetZ?"Promenade":"Road"
+           r.ride=ride;r.next=5;r.forward=ride==="Car"?22:15;r.stick.z=-1
+           r.time=peak
+           r.p.set(side*Math.min(16,r.roadEdge(rail)-r.radius),1,rail+r.depth+.5)
+           r.tick(.1)
+           if(r.p.z<rail+r.depth||r.forward!==0||r.lastImpact<0)
+             failures.push([index,rail,side,ride,"passed closed side"])
+           r.p.x=-side*7;r.tick(.1)
+           if(r.p.z>=rail+r.depth)failures.push([index,rail,side,ride,"blocked open lane"])
+           edgeChecks++
+         }
+       }
+     }
+   }
    r.reset(4);r.jump();r.keys.add("ArrowUp")
    for(let i=0;i<1200;i++)r.tick(.016)
    if(r.mode!=="failed"||r.unlocked)failures.push("missed gates unlocked Reel")
@@ -72,7 +92,7 @@ try {
    if(r.mode!=="failed"||r.unlocked)failures.push("timeout unlocked Reel")
    r.reset();r.phase="Promenade";r.p.set(0,-2,-299);r.tick(.016)
    if(r.p.z!==r.streetZ)failures.push("checkpoint")
-   return {runs,palmTimes,failures}
+   return {runs,edgeChecks,palmTimes,failures}
  })
  console.log(results)
  assert.deepEqual(results.failures,[])

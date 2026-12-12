@@ -1,9 +1,7 @@
 import * as T from "three"
-import {palmLength,palmPose} from "./palm"
+import {curbInset,palmLength,palmPose,roadWidth} from "./palm"
 import {paint} from "./textures"
 import {datePalms} from "./coast"
-
-export const roadWidth=(d:number)=>22+15*T.MathUtils.smoothstep(370-d,0,40)
 
 export function buildSurface(parent:T.Group){
   const asphalt=paint(1024,512,c=>{
@@ -87,8 +85,8 @@ export function buildSurface(parent:T.Group){
   ribbon(new T.MeshStandardMaterial({map:asphalt,roughness:.68,metalness:.09}),-1,1,1,1)
   const trees:T.Vector3[]=[]
   for(const s of [-1,1]){
-    ribbon(stucco,-.45,.02,-.45,1.67,s)
-    ribbon(silver,-.45,1.67,.3,1.67,s)
+    ribbon(stucco,-curbInset,.02,-curbInset,1.67,s)
+    ribbon(silver,-curbInset,1.67,.3,1.67,s)
     ribbon(dark,.3,0,.3,1.67,s)
     ribbon(light,-.47,1.49,-.47,1.54,s)
     ribbon(lining,-.39,1.65,-.39,10.8,s,296,380)

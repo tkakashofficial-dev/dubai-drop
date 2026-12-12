@@ -67,7 +67,7 @@ try{
   await p.reload()
   await button("My Dubai trip").tap()
   await p.locator(".outingList button").first().tap()
-  await button("Explore in 3D").first().tap()
+  await button("Play in 3D").first().tap()
   await button("Pause").tap()
   await button("Back to plan").tap()
   await button("New search").tap()

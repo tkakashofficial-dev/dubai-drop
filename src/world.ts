@@ -1,6 +1,6 @@
 import * as T from "three";
 import { Run, gateWidth, obstacles,isMenu,landingZ } from "./run";
-import {venues,plazaOffset,finishZ} from "./venues"
+import {venues,plazaOffset,finishZ,guardrailX,guardrailWidth} from "./venues"
 import {setDress} from "./props"
 import {palmLength,palmPose} from "./palm"
 import { atmosphere, facade, rand, paint } from "./textures";
@@ -217,8 +217,8 @@ export function buildCity(scene: T.Scene) {
   floor.colorSpace=T.SRGBColorSpace;floor.wrapS=floor.wrapT=T.RepeatWrapping;floor.repeat.set(6,length/6)
   box(new T.MeshLambertMaterial({ map: floor,color:0x556886 }), 0,.45,mid,37,1.1,length)
   for (const s of [-1, 1]) {
-    box(steel,s*18,1.32,mid,.62,.64,length)
-    box(cyan,s*18,1.65,mid,.18,.035,length)
+    box(steel,s*guardrailX,1.32,mid,guardrailWidth,.64,length)
+    box(cyan,s*guardrailX,1.65,mid,.18,.035,length)
     box(gold,s*17,1.02,mid,.16,.025,length)
     for(let j=0;j*8<length-3;j++){
       const z=-253+j*8

@@ -24,6 +24,7 @@ export function rewards(index:number){
 export const landingZ=-166
 export const finishZ=landingZ-palmLength
 export const plazaOffset=finishZ+312
+export const guardrailX=18, guardrailWidth=.62, promenadeEdge=9
 const hurdles=[landingZ-73,landingZ-205,landingZ-340,finishZ+85,finishZ+40]
 function course(name:string,course:string,clip:number,line:number[],surface:string,origin=[0,0,0]){
   return {name,course,clip,line,surface,origin,quota:4,sway:1.4,gust:1.3,hurdles}

@@ -1,9 +1,9 @@
 import * as T from 'three'
 import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js'
 import {Run,railHeight,railWidth,landingZ} from './run'
-import {palmIndex,palmLength,palmPose} from './palm'
+import {palmIndex,palmLength,palmPose,roadWidth} from './palm'
 import {boatTraffic,datePalms} from "./coast"
-import {buildSurface,roadWidth} from "./palmRoad"
+import {buildSurface} from "./palmRoad"
 import {venues,plazaOffset} from "./venues"
 
 type Box=(m:number|T.Material,x:number,y:number,z:number,w:number,h:number,d:number,ry?:number,rz?:number,rx?:number)=>void

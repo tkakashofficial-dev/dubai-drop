@@ -1,4 +1,4 @@
-import {CatmullRomCurve3, Vector3} from "three"
+import {CatmullRomCurve3, MathUtils, Vector3} from "three"
 
 // OSRM driving overview, longitude/latitude (OpenStreetMap contributors, ODbL).
 const route=[
@@ -14,6 +14,8 @@ const route=[
 export const palmIndex=6
 export const palmMeters=4898.4
 export const palmLength=palmMeters/10
+export const roadWidth=(d:number)=>22+15*MathUtils.smoothstep(370-d,0,40)
+export const curbInset=.45
 // Cumulative metres from OSRM driving steps, shared by the HUD and Reel zones.
 export function palmSegment(metres:number){
   if(metres<2961.9)return "Palm trunk"

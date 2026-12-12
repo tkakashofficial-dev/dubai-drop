@@ -1,6 +1,6 @@
 import { Vector3, MathUtils } from "three";
-import {venues,bestKey,loadBest,wonShortCourse,landingZ,finishZ,plazaOffset} from "./venues";
-import {palmIndex,palmLength,palmLimits,palmMeters} from "./palm"
+import {venues,bestKey,loadBest,wonShortCourse,landingZ,finishZ,plazaOffset,guardrailX,guardrailWidth,promenadeEdge} from "./venues";
+import {curbInset,palmIndex,palmLength,palmLimits,palmMeters,roadWidth} from "./palm"
 import {locationHint} from "./locationHints"
 import type {Mission} from "./missions"
 export const obstacles: {
@@ -124,11 +124,20 @@ export class Run {
   }
   get radius(){return this.driving?this.ride==="Truck"?1.24:1:.31}
   get depth(){return this.driving?(this.ride==="Truck"?3.1:2.28):.43}
-  railX(z:number,time=this.time){return Math.sin(time*(this.venue.quota*.48)+z*.48)*4.3}
+  roadEdge(z:number){
+    if(this.palm)return roadWidth(landingZ-z)/2-curbInset
+    return z<=this.streetZ?promenadeEdge:guardrailX-guardrailWidth/2
+  }
+  railX(z:number,time=this.time){
+    // The tip touches the curb. Limit peak speed on the wider stretches.
+    const travel=this.roadEdge(z)-railWidth
+    const frequency=Math.min(this.venue.quota*.48,13/travel)
+    return Math.sin(time*frequency+z*.48)*travel
+  }
   lastImpact=-1
   moveGates(){
     this.gates.forEach((g,i)=>{
-      g.x=this.venue.line[i]+this.venue.sway*Math.sin(this.time*1.13+i*1.5)
+      g.x=this.venue.line[i]+this.venue.sway*Math.sin(this.time*2.26+i*1.5)
       g.y=g.z>landingZ?this.height((-10-g.z)/glideLength)+1:4
     })
   }
@@ -290,6 +299,9 @@ export class Run {
       if(this.phase==="Glide")return
       if(p.z<=this.streetZ)this.phase="Promenade"
     }
+    // Constrain the vehicle before testing contact, including in the Palm taper.
+    const limit=Math.min(this.phase==="Road"?16:promenadeEdge,this.roadEdge(p.z)-this.radius)
+    p.x=MathUtils.clamp(p.x,-limit,limit)
     for(const z of this.venue.hurdles){
       const depth=this.depth
       if(Math.min(p.z,oldZ)<z+depth&&Math.max(p.z,oldZ)>z-depth && p.y<1+railHeight && Math.abs(p.x-this.railX(z))<railWidth+this.radius){
@@ -302,10 +314,9 @@ export class Run {
       }
     }
     if(this.phase==="Road"){
-      p.x=MathUtils.clamp(p.x,-16,16);p.z=Math.min(landingZ+10,p.z)
+      p.z=Math.min(landingZ+10,p.z)
     }else{
       if(p.z>this.streetZ)this.phase="Road"
-      p.x=MathUtils.clamp(p.x,-9,9)
       if(!this.palm)for (const o of obstacles) {
         const w = o.w + this.radius,
           d = o.d + (this.driving?2.2:.31);
