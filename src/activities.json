@@ -1,0 +1,50 @@
+[
+  {
+    "venue": "Dubai Marina", "query": "Dubai Marina", "place": "Dubai Marina Mall Promenade",
+    "activity": "Walk the marina", "tip": "Start on the mall promenade and follow the yachts towards the waterfront cafés.",
+    "tags": ["food","friends","date","views","walk"], "minutes": 55, "entry": 0,
+    "start": 8, "end": 23, "code": "DguP_U1PPq4", "source": "https://www.visitdubai.com/en/places-to-visit/marina-walk"
+  },
+  {
+    "venue": "Ain Dubai", "query": "Bluewaters Island", "place": "Ain Dubai, Bluewaters Island",
+    "activity": "See the wheel from Bluewaters", "tip": "Follow the waterfront for views of the cabins against the skyline. A ride on the wheel is not included.",
+    "tags": ["date","friends","views","walk","food"], "minutes": 45, "entry": 0,
+    "start": 8, "end": 23, "code": "DgSmEIWsdFC", "source": "https://www.visitdubai.com/en/places-to-visit/bluewaters-island"
+  },
+  {
+    "venue": "Palm Jumeirah", "query": "Palm Jumeirah", "place": "Palm Jumeirah Boardwalk near Atlantis The Palm",
+    "activity": "Stroll the Palm boardwalk", "tip": "Walk the public stretch opposite Atlantis for sea views and photos of the arch. Resort access is separate.",
+    "tags": ["views","walk","date","luxury","friends"], "minutes": 50, "entry": 0,
+    "start": 8, "end": 22, "code": "Dc_JqqHhLwN", "source": "https://www.visitdubai.com/en/places-to-visit/palm-jumeirah-boardwalk"
+  },
+  {
+    "venue": "Kite Beach", "query": "Kite Beach Dubai", "place": "Kite Beach",
+    "activity": "Hit the beachfront track", "tip": "Run or walk the track, watch the kitesurfers and browse the beach food stalls. Rentals cost extra.",
+    "tags": ["beach","adventure","friends","food","walk","family"], "minutes": 60, "entry": 0,
+    "start": 7, "end": 22, "code": "DgaV9jPRq-5", "source": "https://www.visitdubai.com/en/places-to-visit/kite-beach"
+  },
+  {
+    "venue": "Dubai Creek Harbour", "query": "Dubai Creek Harbour", "place": "The Viewing Point, Dubai Creek Harbour",
+    "activity": "Photograph the skyline", "tip": "Follow the pedestrian promenade to the end of The Viewing Point for a view across the creek.",
+    "tags": ["views","date","walk","family","culture"], "minutes": 45, "entry": 0,
+    "start": 8, "end": 22, "code": "De9V8M1Ivw7", "source": "https://www.visitdubai.com/en/places-to-visit/the-viewing-point"
+  },
+  {
+    "venue": "Museum of the Future", "query": "Museum of the Future Dubai", "place": "Museum of the Future",
+    "activity": "Explore the future", "tip": "Book a timed general admission ticket. Allow two hours inside and check the last entry before visiting.",
+    "tags": ["culture","family","indoor","friends"], "minutes": 120, "entry": 169,
+    "start": 10, "end": 19, "code": "DgfN6EDNuca", "source": "https://museumofthefuture.ae/en/plan-your-visit"
+  },
+  {
+    "venue": "Miracle Garden", "query": "Dubai Miracle Garden", "place": "Dubai Miracle Garden",
+    "activity": "Find the flower arches", "tip": "Seasonal garden. Check that your date is available before setting out. Adult tickets start at the listed price.",
+    "tags": ["family","date","views","walk","flowers"], "minutes": 90, "entry": 105,
+    "start": 9, "end": 21, "code": "DgwQpICoD0J", "source": "https://experiences.visitdubai.com/productDetail/57263?currencyCode=AED&lang=en"
+  },
+  {
+    "venue": "Ski Dubai", "query": "Ski Dubai", "place": "Ski Dubai, Mall of the Emirates",
+    "activity": "Ski the indoor slope", "tip": "Two-hour slope pass plus time to gear up. Experienced skiers and snowboarders only (level 2+).",
+    "tags": ["adventure","indoor","friends","ski"], "minutes": 150, "entry": 240,
+    "start": 10, "end": 23, "code": "DadI7DWNgAD", "source": "https://www.skidxb.com/en-ae/ski-dubai/passes-packages/explore"
+  }
+]

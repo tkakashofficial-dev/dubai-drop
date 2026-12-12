@@ -1,0 +1,107 @@
+.homeLinks{display:flex;gap:22px;margin-top:8px}
+.homeLinks button{font-size:13px}
+.planner{
+  position:fixed;inset:0;overflow-y:auto;overscroll-behavior:contain;
+  padding:24px max(5vw,(100vw - 1080px)/2) 72px;
+  background:radial-gradient(ellipse at 82% 26%,#10486685,transparent 53%),linear-gradient(140deg,#07162cf7,#08162ddd);
+}
+.planner,.planner *{touch-action:pan-y;box-sizing:border-box}
+.plannerBar,.planTitle,.costStrip,.briefTags,.legLinks,.legButtons,.presets,.planActions,.transfer,.homeLinks,.outingList>div{
+  display:flex;align-items:center;gap:12px
+}
+.plannerBar,.planTitle,.costStrip,.outingList>div{justify-content:space-between}
+.plannerBar{border-bottom:var(--line);padding-bottom:17px}
+.plannerBar button,.planActions button,.legButtons button{
+  min-height:43px;font-size:14px;padding:0 16px;gap:8px
+}
+.planner svg{height:17px;width:17px;flex:none}
+.planner a{color:var(--ice);text-decoration:none}
+.planner a:hover{text-decoration:underline}
+.planner button:disabled{cursor:default;opacity:.66;transform:none}
+.planner small{letter-spacing:.16em}
+.askGrid{
+  display:grid;grid-template-columns:1.32fr 1fr;align-items:center;gap:8%;
+  padding-top:clamp(28px,6vh,70px);animation:reveal .4s ease-out
+}
+.askGrid h2{font-size:clamp(56px,7.5vw,100px);line-height:.84;margin:17px 0 30px}
+.askGrid label{display:block;font-size:13px;margin-bottom:7px;color:#cedbf1}
+.planner textarea{
+  background:#03132acf;border:1px solid #8fd1e469;border-radius:15px;width:100%;display:block;
+  padding:16px 18px;resize:vertical;color:white;font:650 18px/1.48 "Manrope Variable";user-select:text;touch-action:auto
+}
+.planner textarea:focus{outline:2px solid var(--ice)}
+.briefTags,.presets{flex-wrap:wrap;gap:7px;margin-top:14px}
+.briefTags span,.presets button{
+  font-size:12px;padding:6px 10px;border-radius:8px;line-height:1.4
+}
+.briefTags span{background:#13d2e918;color:#92f6ff}
+.presets button{border-radius:24px;min-height:36px}
+.presets button[aria-pressed=true]{border-color:#39ebfb91}
+.askGrid p,.schedule>p,.legBody p{color:#bbcee5;font-size:13px;line-height:1.55}
+.askGrid form>.primary{width:100%;margin:7px 0 3px;min-height:55px}
+.plannerPoster,.legImage{
+  position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:end;
+  overflow:hidden;border:var(--line);border-radius:20px;background:#06203c
+}
+.plannerPoster{height:clamp(440px,68vh,690px);box-shadow:0 25px 50px #020a1f77}
+.plannerPoster img,.legImage img,.plannerPoster:after,.legImage:after{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2
+}
+.plannerPoster:after,.legImage:after{content:"";background:linear-gradient(0deg,#041128 0%,#06112a00 58%);z-index:-1}
+.plannerPoster div{padding:26px;color:white}
+.plannerPoster img{object-position:center 64%}
+.plannerPoster b,.legBody h3{font:italic 900 38px/1 "Barlow Condensed";text-transform:uppercase;display:block}
+.plannerPoster span{display:block;font-size:13px;margin-top:10px}
+.schedule{max-width:850px;margin:auto;animation:reveal .4s}
+.schedule>.textAction{margin:12px 0}
+.planTitle h2,.schedule>h2{font-size:clamp(40px,5.3vw,69px);line-height:.98;margin:5px 0 16px}
+.costStrip{flex-wrap:wrap;padding:15px 20px;background:#08314b;border:var(--line);border-radius:14px;font-size:14px;color:#cee0ee}
+.costStrip b{color:white;margin-left:3px}
+.costStrip div b{font-size:22px;color:var(--ice);margin:0}
+.legCard{display:grid;grid-template-columns:29% 1fr;background:#08192ff5;border:var(--line);border-radius:18px;overflow:hidden}
+.legCard .legImage{border:none;border-radius:0;align-items:center;padding:20px 9px;justify-content:center;min-height:245px}
+.legImage b{position:absolute;bottom:18px;font-size:12px;color:white}
+.legImage span{display:flex;gap:6px;align-items:center;background:#061733d9;border:var(--line);border-radius:30px;font-size:13px;padding:10px 14px;color:white}
+.legBody{padding:22px 26px}
+.legBody h3{margin:6px 0 12px}
+.legBody p{margin:5px 0 12px}
+.reason{font-size:12px;color:#ffcf94}
+.legBody .quote{font-size:12px;overflow-wrap:anywhere}
+.legLinks{margin:13px 0;gap:20px}
+.legLinks a{display:inline-flex;align-items:center;gap:5px;font-size:13px}
+.legButtons button:first-child{border-color:#46deec66;background:#0b334d}
+.transfer{padding:16px 20px;font-size:13px;margin-left:14%;border-left:1px dashed #37e9faaa;color:#badaf1}
+.schedule>.presets{margin:28px 0}
+.schedule>.presets span{width:100%;font-size:14px}
+.outingList>div{margin:12px 0 18px}
+.outingList button{padding:12px;min-height:46px}
+.outingList button:first-child{flex:1;justify-content:space-between;text-align:left}
+.outingList strong{display:block;font-size:13px;margin-top:5px}
+@media(max-aspect-ratio:9/10){
+  .homeLinks{justify-content:center;margin:0;gap:24px}
+  .homeLinks .textAction{font-size:12px;min-height:34px}
+  .homeActions .actions button{font-size:clamp(11px,3.2vw,14px);padding:0 4px;white-space:nowrap}
+}
+@media(max-width:760px){
+  .planner{padding:15px 5vw 45px}
+  .plannerBar small{display:none}
+  .askGrid{display:flex;flex-direction:column;gap:25px}
+  .askGrid h2{font-size:clamp(62px,16vw,83px)}
+  .askGrid small{font-size:10px}
+  .askGrid form{width:100%}
+  .planner textarea{font-size:16px}
+  .plannerPoster{width:100%;height:220px}
+  .planTitle{display:block}
+  .planActions{margin-bottom:15px}
+  .planActions button{flex:auto}
+  .costStrip{gap:6px;padding:11px;font-size:12px}
+  .costStrip div{width:100%}
+  .legCard{display:block}
+  .legCard .legImage{min-height:147px}
+  .legBody{padding:15px}
+  .legBody h3{font-size:31px}
+  .legButtons{gap:7px}
+  .legButtons button{font-size:12px;flex:auto;padding:0 6px;gap:5px}
+  .legBody small{font-size:10px}
+  .transfer{margin-left:7%;font-size:12px}
+}

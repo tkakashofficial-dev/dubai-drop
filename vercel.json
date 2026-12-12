@@ -1,0 +1,12 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "vite",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "functions": {
+    "api/discover.mjs": {
+      "includeFiles": "src/activities.json",
+      "maxDuration": 15
+    }
+  }
+}

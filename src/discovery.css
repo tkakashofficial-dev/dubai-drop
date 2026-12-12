@@ -1,0 +1,99 @@
+.textAction,.flightClue{
+  background:none;border:0;backdrop-filter:none;font-size:14px;min-height:42px;
+  padding:0 4px;gap:8px;color:#d8e6ff
+}
+.textAction:hover,.flightClue:hover{background:none;color:var(--ice)}
+.homeActions>.textAction{margin-top:7px}
+.dossier{
+  position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,520px) minmax(285px,360px);
+  justify-content:center;align-content:center;align-items:center;gap:5vw;padding:5vh 6vw;
+  background:radial-gradient(ellipse at 20% 60%,#06506480,transparent 64%),#020e25c9;
+  overflow:auto;touch-action:pan-y
+}
+.dossier .close{top:4vh;right:4vw}
+.assignment h2{font-size:clamp(62px,7.7vw,108px);line-height:.84;margin:16px 0 30px}
+.assignment p{color:#d9e5f7;line-height:1.55;font-size:16px;margin:8px 0}
+.assignment b{color:#ffc98c;font-size:14px}
+.assignment .primary{margin:21px 0 4px;width:100%}
+.assignment .textAction{margin:auto}
+.evidence{border:var(--line);border-radius:18px;overflow:hidden;background:#061832;box-shadow:0 28px 76px #02071f88;animation:reveal .5s}
+.still{display:grid;place-items:center;overflow:hidden;aspect-ratio:1.26;background:#030d1d}
+.still img{width:100%;height:100%;object-fit:cover;min-height:0;min-width:0}
+.still:not(.rotateFrame) img{object-position:center 27%}
+.still.rotateFrame{aspect-ratio:16/9}
+.rotateFrame img{width:56.25%;height:auto;transform:rotate(-90deg)}
+.credit{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;gap:6px;font-size:14px}
+.credit small{font-size:10px;letter-spacing:.12em}
+.credit button{border-radius:30px;min-height:40px;font-size:13px;padding:0 15px;white-space:nowrap;gap:6px}
+.credit svg{width:14px}
+.flightClue{margin-top:8px;color:var(--ice)}
+nav .tripNav{width:auto;gap:8px;font-size:13px;border-radius:28px;padding:0 17px}
+.discovered .summary{margin:-5px 0 18px;text-align:left;font-size:13px;color:#d7e6fc}
+.visit p{font-size:15px;line-height:1.55;color:#e0ebff;margin:10px 0 14px}
+.visit .hours{font-size:13px;color:#c3d6ee}
+.visitFacts,.visitLinks,.afterRace,.order{display:flex;align-items:center;gap:10px}
+.visitLinks,.visitFacts{flex-wrap:wrap;font-size:12px}
+.visitFacts span,.visitLinks a{display:inline-flex;gap:5px;align-items:center}
+.visitFacts span{background:#fff1;border-radius:6px;padding:6px 8px;color:#ffe0b4}
+.visitLinks{margin:14px 0 8px;gap:16px}
+.visit a{color:var(--ice);text-underline-offset:3px}
+.visit svg{width:15px;height:15px}
+.afterRace{margin-top:14px;border-top:var(--line);padding-top:9px}
+.afterRace button{font-size:14px;padding:0 6px}
+.itinerary{padding:0 max(5vw,(100vw - 920px)/2) 8vh}
+.itinerary .shelf{padding-bottom:10px}
+.itinerary>.primary{margin-top:24px}
+.stop{display:grid;grid-template-columns:25% 1fr auto;gap:22px;margin:0 0 18px;border:var(--line);border-radius:16px;background:#071b36;overflow:hidden}
+.stopPhoto{position:relative}
+.stopPhoto img{position:absolute;width:100%;height:100%;object-fit:cover}
+.stopPhoto b{position:absolute;top:12px;left:12px;font:italic 900 24px "Barlow Condensed";background:#020f25d9;color:var(--ice);padding:4px 12px;border-radius:7px}
+.stopDetails{padding:19px 0}
+.stopDetails h3{font:italic 900 32px/1 "Barlow Condensed";text-transform:uppercase;margin:0}
+.stopDetails .extraReel{padding:6px 0 0;color:#b7cee7}
+.order{padding:16px;flex-direction:column;justify-content:center}
+.order button{width:42px;padding:0;min-height:42px}
+.order button:disabled{opacity:.32;cursor:default}
+@media(max-width:760px){
+  nav .tripNav{padding:0 9px;gap:4px}
+  .tripNav span{display:none}
+  header:has(.tripNav) nav .collection{padding:0 9px;font-size:11px;gap:5px}
+  header:has(.tripNav) .brand b{display:none}
+  .visit p{font-size:14px}
+  .afterRace{gap:5px}
+  .afterRace button{font-size:11px;gap:3px}
+  .afterRace svg{width:14px}
+  .itinerary .shelf h2{font-size:36px}
+  .stop{grid-template-columns:1fr;gap:0}
+  .stopPhoto{height:104px}
+  .stopDetails{padding:16px}
+  .order{flex-direction:row;padding:0 16px 16px;justify-content:start}
+  .order button:last-child{margin-left:auto}
+}
+@media(max-aspect-ratio:9/10){
+  .homeActions{position:absolute;bottom:-3.4vh;width:100%}
+  .homeActions .actions{position:static}
+  .homeActions>.textAction{margin:2px auto 0;font-size:12px;min-height:34px}
+  .dossier{display:flex;flex-direction:column;justify-content:flex-start;padding:10vh 5vw 5vh;gap:3vh}
+  .dossier .close{top:2vh}
+  .assignment,.evidence{width:min(100%,470px);flex:none}
+  .still{max-height:32vh}
+  .assignment h2{font-size:clamp(42px,12vw,65px);margin:12px 0 18px}
+  .assignment br{display:none}
+  .assignment em{margin-left:.17em}
+  .assignment p{font-size:14px}
+  .assignment .primary{min-height:50px;margin-top:14px}
+  .credit{padding:9px 10px;font-size:12px}
+  .credit small{font-size:8px}
+  .credit button{font-size:11px;padding:0 9px}
+}
+@media(max-height:520px) and (orientation:landscape){
+  .dossier{align-content:start;padding:9vh 7vw 3vh;gap:4vw}
+  .assignment h2{font-size:42px;margin:8px 0 15px}
+  .assignment p{font-size:12px}
+  .assignment .primary{min-height:42px;margin:10px 0 0}
+  .credit{padding:6px;font-size:11px}
+  .credit small{font-size:8px}
+  .credit button{padding:0 6px;font-size:11px}
+  .dossier .close{right:1vw;top:2vh}
+  .flightClue{margin-top:3px;min-height:30px}
+}

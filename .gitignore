@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.env*
+!.env.example
+candidates.json
+*.test.png
+.vercel/
+qr/

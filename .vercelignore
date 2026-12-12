@@ -1,0 +1,23 @@
+# Upload only the game, its public assets, the discovery function and build inputs.
+*
+!api
+!api/discover.mjs
+!src
+!src/*.ts
+!src/*.tsx
+!src/*.css
+!src/activities.json
+!src/clips.json
+!public
+!public/*.jpg
+!public/*.webp
+!public/*.gltf
+!public/*.bin
+!public/views
+!public/views/*.webp
+!index.html
+!package.json
+!package-lock.json
+!tsconfig.json
+!vite.config.mjs
+!vercel.json
